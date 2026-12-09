@@ -14,6 +14,7 @@ from typing import Optional
 
 from cryptography.fernet import Fernet, InvalidToken, MultiFernet
 from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 # ---------- 1. CONFIG & KEYS ----------
@@ -91,8 +92,6 @@ app = FastAPI(
     redoc_url=None,
     openapi_url="/openapi.json" if ALLOW_DOCS else None,
 ) 
-
- from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
     CORSMiddleware,
