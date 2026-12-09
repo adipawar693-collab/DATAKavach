@@ -90,7 +90,9 @@ app = FastAPI(
     docs_url="/docs" if ALLOW_DOCS else None,
     redoc_url=None,
     openapi_url="/openapi.json" if ALLOW_DOCS else None,
-)from fastapi.middleware.cors import CORSMiddleware
+) 
+
+ from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
     CORSMiddleware,
